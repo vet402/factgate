@@ -18,6 +18,8 @@ Plain code turns those facts into ALLOW, CAUTION or BLOCK, and the worst fact wi
 
 The nicer hotel, Glossy Stay, failed all three checks: its payee was not its registered wallet, its paid answer was empty, and a trusted validator scored it below 70. FactGate said BLOCK. The plain one, Verified Stay, passed, and the agent booked it as VS-0001. In the video I press each button so every consent card is visible. Stay Steward's page code runs the same gate with no model and no key.
 
+Other listed tools check a site's files or scan prompts. FactGate checks that the payee matches its on-chain identity and whether paid calls came back.
+
 ## Use it on your own site
 
 Any site on the challenge's open runtime can add FactGate in three lines (`factgate-gate.mjs`). Stay Steward, the demo travel site, uses it and never loads a stay that FactGate blocked. It works on a real seller too. On 2026-11-07 vet402 paid agent402.tools, a paid weather API, 0.001 USDC on Base and got the forecast back (one paid test, one delivery, tx https://basescan.org/tx/0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171). On 2026-11-22 FactGate gave it ALLOW from that record.
