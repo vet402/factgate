@@ -12,7 +12,7 @@ Code decides **ALLOW / CAUTION / BLOCK**. The model only explains.
 
 **Built new for this challenge:** first commit 2026-11-22. vet402 and the Delivery Court validator are the author's earlier services, read here as external read-only sources.
 
-▶ Try it: https://factgate.vercel.app/ (no key needed).  ▶ 2-min video: https://youtu.be/aRYC92lQIXM
+▶ Try it: https://factgate.vercel.app/ (no key needed).  ▶ 2-min video: https://youtu.be/_MfxZ-VI8EY
 
 | Verified Stay | Glossy Stay | agent402.tools (real x402 seller) |
 |---|---|---|
