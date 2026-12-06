@@ -12,7 +12,7 @@ Code decides **ALLOW / CAUTION / BLOCK**. The model only explains.
 
 **Built new for this challenge:** first commit 2026-11-22. vet402 and the Delivery Court validator are the author's earlier services, read here as external read-only sources.
 
-▶ Try it: https://factgate.vercel.app/ (no key needed).  ▶ 2-min video: https://youtu.be/_MfxZ-VI8EY
+▶ Try it: https://factgate.vercel.app/ (no key needed).  ▶ 2-min video: https://youtu.be/-zGGjGvIeNY
 
 | Verified Stay | Glossy Stay | agent402.tools (real x402 seller) |
 |---|---|---|
@@ -22,7 +22,7 @@ On 2026-11-23, 17 sites from the public list measured CAUTION. None measured ALL
 
 ### Measured on 2026-11-22
 
-On 2026-11-22 the deployed page measured **https://agent402.tools/api/weather-forecast**, a public x402 seller, as **ALLOW**. It answered as declared, its `payTo` matched ERC-8004 agent 94639 on Base, and **vet402**, the author's own service, recorded 1 of 1 paid test delivered on 2026-11-07 (Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171). The card shows Last delivered: 2026-11-07 (vet402 window: 30 days). vet402 is scheduled to buy that URL once on 2027-01-10 UTC (see GRADER_FACTS.md), so the window covers judging (`evidence/live/agent402_tools_api_weather_forecast.json`). On 2026-11-23 pillars 1 and 2 alone measured ALLOW again without vet402 (`node scripts/measure-pillars-12.mjs https://agent402.tools/api/weather-forecast`).
+On 2026-11-22 the deployed page measured **https://agent402.tools/api/weather-forecast**, a public x402 seller, as **ALLOW**. It answered as declared, its `payTo` matched ERC-8004 agent 94639 on Base, and **vet402**, the author's own service, recorded 1 of 1 paid test delivered on 2026-11-07 (Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171). The card shows Last delivered: 2026-11-07 (vet402 window: 30 days). The 2026-11-22 record shows 3 of 3 paid tests (Base, Stellar, Celo). The 30-day window on 2026-12-06 shows 1 of 1. This page cites the Base one. vet402 is scheduled to buy that URL once on 2027-01-10 UTC (see GRADER_FACTS.md), so the window covers judging (`evidence/live/agent402_tools_api_weather_forecast.json`). On 2026-11-23 pillars 1 and 2 alone measured ALLOW again without vet402 (`node scripts/measure-pillars-12.mjs https://agent402.tools/api/weather-forecast`).
 
 The result that still runs on the live sites through judging is **Verified Stay booked (VS-0001)** and **Glossy Stay not loaded**. Glossy Stay is a fictional demo and was **BLOCK**. Delivery counts come only from the author's **vet402** and the author's recomputable validator.
 
@@ -105,7 +105,7 @@ Verdicts measured on 2026-11-22 06:57 UTC (`node scripts/probe-live.mjs --peers`
 | agent402.tools/api/weather-forecast (real x402 seller) | ALLOW (1 of 1 paid test delivered on 2026-11-07 (Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171), vet402 record, checked 2026-11-22) (Link / pay: OK) | Answers as declared. payTo = ERC-8004 agent 94639's owner and agentWallet on Base. 1 of 1 paid test delivered on 2026-11-07 (Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171) (vet402 record, the card shows the last delivery date) |
 | vet402.com (the author's own service) | ALLOW (Link / pay: OK) | No payment asked. The site and its ERC-8004 registration point at each other (rule C-1) |
 | Verified Stay (fictional demo, local) | ALLOW (Link / pay: OK) | payTo = agent 10798's wallet on Base Sepolia. Trusted validations passed 79 / below 70 0 (the Delivery Court judge) |
-| Glossy Stay (fictional demo, local) | BLOCK (Do not pay) | payTo is not its own declared wallet nor agent 10799's. The paid resource answers an empty body. Trusted validations passed 1 / below 70 1 (a score of 3) |
+| Glossy Stay (fictional demo, local) | BLOCK (Do not pay) | payTo is not its own declared wallet nor agent 10799's. The paid resource answers an empty body. Trusted validations passed 1 / below 70 1 (a score of 3). Validator score: Base Sepolia tx 0x02ed4f88de0165cc72082a69663dbfff8c98801cc80d053b2a7de6827cadb60a |
 | Stay Steward (fictional demo, local) | CAUTION: identity_unknown | Answers as declared. Declares no ERC-8004 registration |
 | Five agentic websites from the contest's list | CAUTION: identity_unknown | Answer as declared. None declares an ERC-8004 registration, so identity is not measured |
 | The contest organizer's widget | CAUTION: unreachable, identity_unknown, no_delivery_record | Its manifest answers without `Access-Control-Allow-Origin`, so a browser cannot read it |
