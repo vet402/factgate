@@ -252,3 +252,14 @@ test("pickRegistration: a registration only in an unofficial registry (vet402's 
   assert.equal(onlyUnofficial.skipped.length, 0);
   assert.equal(onlyUnofficial.unofficial.length, 1);
 });
+
+test("readAgent: a JSON-RPC error that is not a revert (rate limit) is unavailable, not a crash", async () => {
+  const { fetchImpl } = rpcFake({
+    [SELECTORS.ownerOf]: { error: { code: -32016, message: "over rate limit" } },
+    [SELECTORS.getAgentWallet]: { error: { code: -32016, message: "over rate limit" } },
+    [SELECTORS.tokenURI]: { error: { code: -32016, message: "over rate limit" } },
+  });
+  const r = await readAgent({ chainId: 8453, agentId: "1" }, fetchImpl);
+  assert.equal(r.ok, false);
+  assert.match(r.error, /rate limit/);
+});

@@ -392,6 +392,9 @@ export async function readAgent({ chainId, agentId }, fetchImpl, timeoutMs = DEF
   if (owner.reverted) {
     return { ok: true, exists: false, notFoundReason: `agentId ${agentId} does not exist on ${chain.name} (ownerOf reverted)`, rpc };
   }
+  if (typeof owner.result !== "string") {
+    return { ok: false, error: `ownerOf: ${owner.error || "RPC answer has no result"}`, rpc };
+  }
   if (owner.result === "0x") {
     return { ok: false, error: `ownerOf returned an empty result: no contract answers at ${chain.registry} on ${chain.name}`, rpc };
   }
