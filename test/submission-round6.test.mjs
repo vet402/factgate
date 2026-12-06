@@ -73,14 +73,14 @@ test("docs/devpost.md is a short paste-only opening", async () => {
   const body = await mustRead("docs/devpost.md");
   assert.ok(body.length < 4000, "devpost.md paste should stay within Devpost field limit");
   assert.match(body, /built that hotel to fail/);
-  assert.ok(body.includes(NEUTRAL_COMPARISON));
   assert.doesNotMatch(body, /none of them stops the link/i);
-  assert.match(body, /Verified Stay booked/);
-  assert.match(body, /allow pop-ups for stay-steward-demo\.vercel\.app/i);
-  assert.match(body, /agent402\.tools\/api\/weather-forecast/);
-  assert.match(body, /2027-01-10 UTC/);
+  assert.match(body, /the agent booked it as VS-0001/);
+  assert.match(body, /agent402\.tools/);
+  assert.match(body, /0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171/);
   assert.doesNotMatch(body, /2026-12-07/);
   assert.doesNotMatch(body, /\| Pillar \|/);
+  assert.doesNotMatch(body, /;|\u2014|\u2013/, "no semicolons or em/en dashes");
+  assert.doesNotMatch(body, /\bwe\b/i);
 });
 
 test("index.html: no try-note beside Try these", async () => {

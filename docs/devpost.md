@@ -1,23 +1,16 @@
-# FactGate: Devpost paste (short)
-
-My agent was about to book the nicer hotel. I had built that hotel to fail. FactGate caught it.
-
-Agent Customs scans prompts. Agent Atlas checks the format. FactGate decides before a partner network loads, from measured live answers, on-chain identity and delivery.
-
-Cognizant's 2026-11-19 blog says a working agent economy needs a way to establish trust between parties with no prior relationship. FactGate checks live answers, on-chain identity and delivery before a partner network is loaded. Check with FactGate loads https://factgate.vercel.app/factgate through the reference runtime and runs gate_check in FactGate's window. No model runs. The NANDA Index line on the card does not change ALLOW, CAUTION or BLOCK.
-
-Try it: https://factgate.vercel.app/ (no key needed). 2-min video: https://youtu.be/k6qzakJpusI
-
-The paid seller in this check is https://agent402.tools/api/weather-forecast. On 2026-11-22 vet402 recorded every paid call delivered. Last delivered 2026-11-07, window 30 days. The card shows Last delivered: 2026-11-07 (vet402 window: 30 days). vet402 (my own service) is scheduled to buy that URL once on 2027-01-10 UTC. On 2026-11-22 the vet402 record for that URL was ALLOW (tier aging, stale after 30 days, evidence/live/agent402_tools_api_weather_forecast.json). The purchase window ends before judging opens, so the 30-day window covers judging. The agent402.tools ALLOW card needs vet402.com/mcp live after you allow it on the consent card.
-
-Delivery counts on the card come from vet402 (my own service) and from the one validator in validators.json, the Delivery Court judge, which is also my earlier service.
-
-The result that still runs on the live sites through judging is **Verified Stay booked (VS-0001)** and **Glossy Stay not loaded**.
-
-For an agent builder about to load a partner agent site or pay an x402 seller, the card says what to do before the link.
-
-Open Stay Steward (allow pop-ups for stay-steward-demo.vercel.app when asked), press Check with FactGate, and allow the cards. Verified Stay books VS-0001 in its own window. Glossy Stay stops at Do not pay.
-
-Glossy Stay is a fictional demo. On 2026-11-22, five contest sites measured CAUTION for identity unknown.
-
-Cognizant's 2026-11-19 post leaves trust between parties with no prior relationship open. FactGate is that check. site/factgate-gate.mjs is on the Stay Steward booking page. Stay Steward passes a CAUTION that is only identity_unknown. The file default passes no CAUTION. On 2026-11-23, node scripts/ecosystem-snapshot.mjs measured 17 public-list sites as CAUTION (ALLOW 0, BLOCK 0). That command counts verdicts. When checked on 2026-11-22, 102 of 138 NANDA Index entries had no card validation.
+## My agent almost paid the wrong hotel
+I asked Stay Steward, my demo travel agent, to book a stay. It picked the nicer-looking hotel and was ready to pay. I had built that hotel to fail.
+## Why that happens
+An agent can only read what a site says about itself. The page can look perfect while the money goes to someone else and nothing comes back after payment. Cognizant AI Lab wrote on 2026-11-19 that an agent economy needs ways to establish trust between parties that may have no prior relationship. FactGate is one such check.
+## What FactGate does
+Before your agent links to a site or pays it, FactGate checks three facts:
+- 🟢 **Does it answer the way it says?** FactGate calls the site and compares.
+- 🪪 **Is the payee really the site?** The wallet it asks you to pay must match its on-chain identity (ERC-8004).
+- 📦 **Did past buyers get what they paid for?** FactGate reads paid-test records from vet402 and scores from trusted validators.
+Plain code turns those facts into ALLOW, CAUTION or BLOCK, and the worst fact wins. Anything FactGate cannot check keeps the answer at CAUTION or below, never ALLOW. The AI explains the result but has no way to change it.
+The nicer hotel, Glossy Stay, failed all three checks: its payee was not its registered wallet, its paid answer was empty, and a trusted validator scored it below 70. FactGate said BLOCK. The plain one, Verified Stay, passed, and the agent booked it as VS-0001. In the video I press each button so every consent card is visible. Stay Steward's page code runs the same gate with no model and no key.
+## Use it on your own site
+Any site on the challenge's open runtime can add FactGate in three lines (`factgate-gate.mjs`). Stay Steward, the demo travel site, uses it and never loads a stay that FactGate blocked. It works on a real seller too. On 2026-11-07 vet402 paid agent402.tools, a paid weather API, 0.001 USDC on Base and got the forecast back (one paid test, one delivery, tx https://basescan.org/tx/0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171). On 2026-11-22 FactGate gave it ALLOW from that record.
+---
+**How it is built:** four agents in a Neuro SAN network that runs in the browser on the challenge's open runtime, with no server code. The default model router is Otari, and visitors can bring their own key. The verdict comes from plain code (`site/js/gate.mjs`). FactGate has 193 tests (2026-11-23: 186 pass, 7 skip, 0 fail). Spec 6-1 to 6-7: README table https://github.com/kzmttkc/factgate#spec-section-6-stage-1-passfail
+**Disclosure:** vet402 and the Delivery Court validator are my earlier services, read as external data. FactGate is new for this challenge (first commit 2026-11-22). The demo stays are fictional, and no money moves on them. I wrote the code with help from AI coding assistants. The idea, the design decisions and the voice in the video are mine.

@@ -41,8 +41,9 @@ test("index.html masthead: hotel fail story only", async () => {
 test("docs/devpost.md: fictional Glossy BLOCK through judging", async () => {
   const body = await mustRead("docs/devpost.md");
   assert.doesNotMatch(body, /through 2027-01-18/);
-  assert.match(body, /Glossy Stay is a fictional demo/);
-  assert.match(body, /five contest sites measured CAUTION for identity unknown/i);
+  assert.match(body, /The demo stays are fictional, and no money moves on them/);
+  assert.match(body, /Glossy Stay, failed all three checks/);
+  assert.match(body, /FactGate said BLOCK/);
 });
 
 test("stay-steward index: Glossy as the planted fail hotel", async () => {

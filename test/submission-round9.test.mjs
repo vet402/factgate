@@ -12,11 +12,8 @@ async function mustRead(relFromRoot) {
 
 test("docs/devpost.md: audience before the link", async () => {
   const body = await mustRead("docs/devpost.md");
-  assert.match(
-    body,
-    /For an agent builder about to load a partner agent site or pay an x402 seller/i
-  );
-  assert.match(body, /the card says what to do before the link/i);
+  assert.match(body, /Before your agent links to a site or pays it, FactGate checks three facts/);
+  assert.match(body, /Anything FactGate cannot check keeps the answer at CAUTION or below, never ALLOW/);
 });
 
 test("index assistant: provider settings start closed, script can open", async () => {

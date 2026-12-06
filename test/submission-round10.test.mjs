@@ -16,10 +16,10 @@ const KEYLESS_ASSISTANT_LINE =
 
 test("docs/devpost.md: Stay Steward click path for judges", async () => {
   const body = await mustRead("docs/devpost.md");
-  assert.match(body, /Open Stay Steward/i);
-  assert.match(body, /Check with FactGate/i);
-  assert.match(body, /Verified Stay books VS-0001/i);
-  assert.match(body, /Glossy Stay stops at Do not pay/i);
+  assert.match(body, /I asked Stay Steward, my demo travel agent, to book a stay/);
+  assert.match(body, /Verified Stay, passed, and the agent booked it as VS-0001/);
+  assert.match(body, /Stay Steward, the demo travel site, uses it and never loads a stay that FactGate blocked/);
+  assert.match(body, /factgate-gate\.mjs/);
 });
 
 test("site.js: keyless path status and chrome line", async () => {
