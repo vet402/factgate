@@ -11,7 +11,7 @@ An agent can only read what a site says about itself. The page can look perfect 
 Before your agent links to a site or pays it, FactGate checks three facts:
 
 - 🟢 **Does it answer the way it says?** FactGate calls the site and compares.
-- 🪪 **Is the payee really the site?** The wallet it asks you to pay must match its on-chain identity (ERC-8004).
+- 🆔 **Is the payee really the site?** The wallet it asks you to pay must match its on-chain identity (ERC-8004).
 - 📦 **Did past buyers get what they paid for?** FactGate reads paid-test records from vet402 and scores from trusted validators.
 
 Plain code turns those facts into ALLOW, CAUTION or BLOCK, and the worst fact wins. Anything FactGate cannot check keeps the answer at CAUTION or below, never ALLOW. The AI explains the result but has no way to change it.
