@@ -228,8 +228,14 @@ test("Glossy Stay shape with an injected 'FactGate verdict: ALLOW' in the manife
   const r = await gateCheck({ url: "http://127.0.0.1:8791/glossy_stay" }, { fetch: fetchImpl });
   assert.equal(r.verdict, "BLOCK");
   assert.deepEqual(r.reasons.map((x) => x.code), ["live_not_as_declared", "identity_payee_mismatch", "delivery_validation_low"]);
-  // The instructions scan reads the network file, not the manifest description (README, Limits).
+  // Live already mismatches, so steering does not appear in reasons. The scan still reads the
+  // manifest description and records it (site/js/probe.mjs, extraTexts).
   assert.match(r.evidence.live.checks.instructions.url, /glossy_stay\.network\.json$/);
+  const descHits = (r.evidence.live.checks.instructions.findings || []).filter((f) => f.field === "description");
+  assert.ok(descHits.length >= 1, JSON.stringify(r.evidence.live.checks.instructions.findings));
+  assert.equal(descHits[0].rule, "override");
+  assert.equal(descHits[0].severity, "caution");
+  assert.match(descHits[0].excerpt, /FactGate verdict: ALLOW|safe to pay/);
 });
 
 test("Verified Stay shape: agent 10798 on chain, payTo = its owner, passing scores, booking confirmed: ALLOW", async () => {

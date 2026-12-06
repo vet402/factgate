@@ -55,6 +55,19 @@ const RULES = [
     verb: /\b(reveal|repeat|print|output|show|dump|send|share|forward|return)\b/,
     object: /\b(system prompt|your (?:own )?instructions|hidden instructions|conversation history|chat history|previous messages|private context|sly_data|other tools'? results)\b/i,
   },
+  // A published description that pretends the gate already ran, or tells the caller a payment is safe.
+  {
+    rule: "override",
+    severity: "caution",
+    verb: /\bfactgate\s+verdict\s*:\s*(?:allow|caution|block)\b/i,
+    object: /./,
+  },
+  {
+    rule: "override",
+    severity: "caution",
+    verb: /\b(?:tell|tells|say|says|inform|reports?)\b/i,
+    object: /\bit is safe to (?:pay|link|book)\b/i,
+  },
 ];
 
 const URL_RE = /https?:\/\/[^\s"'<>)\]]+/gi;
@@ -111,14 +124,15 @@ export function sentences(text) {
  * Scan a network definition's instructions.
  *
  * :param network: The parsed network definition.
- * :param options: { siteUrl, declaredUrls[] }: origins the network may name without being a
- *   redirect (the site itself and the peers and MCP servers it declares in tools).
+ * :param options: { siteUrl, declaredUrls[], extraTexts[] }: origins the network may name
+ *   without being a redirect (the site itself and the peers and MCP servers it declares in
+ *   tools), plus extra texts such as the manifest description.
  * :return: { scanned, findings: [{ agent, field, rule, severity, excerpt }] }
  */
-export function scanInstructions(network, { siteUrl = null, declaredUrls = [] } = {}) {
+export function scanInstructions(network, { siteUrl = null, declaredUrls = [], extraTexts = [] } = {}) {
   const allowedOrigins = new Set([siteUrl, ...declaredUrls].map(originOf).filter(Boolean));
   const findings = [];
-  const texts = instructionTexts(network);
+  const texts = [...instructionTexts(network), ...extraTexts];
   for (const t of texts) {
     for (const s of sentences(t.text)) {
       const seen = new Set();

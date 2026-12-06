@@ -560,11 +560,18 @@ export async function probeLive(url, { fetch: fetchImpl, timeoutMs = DEFAULT_TIM
   checks.manifest = { state: manifestRes.state, url: ref.manifestUrl, error: manifestRes.error, status: manifestRes.status };
   const mcpDeclared = [];
   let trust = null;
+  const instructionExtras = [];
   if (manifestRes.state === "found") {
     const m = inspectManifest(manifestRes.json, ref.name);
     checks.manifest.problems = m.problems;
     checks.manifest.warnings = m.warnings;
     declared.manifestEntry = m.entry ? { name: m.entry.name, front_man: m.entry.front_man, hocon: m.entry.hocon, description: m.entry.description, sample_queries: m.entry.sample_queries } : null;
+    if (typeof manifestRes.json.description === "string" && manifestRes.json.description.trim()) {
+      instructionExtras.push({ agent: "(manifest)", field: "description", text: manifestRes.json.description });
+    }
+    if (m.entry && typeof m.entry.description === "string" && m.entry.description.trim()) {
+      instructionExtras.push({ agent: typeof m.entry.name === "string" ? m.entry.name : "(network entry)", field: "entry.description", text: m.entry.description });
+    }
     trust = declaredTrust(manifestRes.json, ref.base);
     declared.trust = trust;
     trust.mcp.forEach((x) => mcpDeclared.push({ ...x, from: "manifest trust.mcp" }));
@@ -585,7 +592,7 @@ export async function probeLive(url, { fetch: fetchImpl, timeoutMs = DEFAULT_TIM
           const ni = inspectNetwork(n.json, m.entry.front_man);
           checks.network = { state: "found", url: netUrl, problems: ni.problems, warnings: ni.warnings };
           declared.network = { agents: ni.agents, mcp: ni.mcp, peers: ni.peers, sampleQueries: ni.sampleQueries };
-          const scan = scanInstructions(n.json, { siteUrl: url, declaredUrls: [...ni.peers.filter((x) => /^https?:/.test(x)), ...ni.mcp.map((x) => x.url)] });
+          const scan = scanInstructions(n.json, { siteUrl: url, declaredUrls: [...ni.peers.filter((x) => /^https?:/.test(x)), ...ni.mcp.map((x) => x.url)], extraTexts: instructionExtras });
           checks.instructions = { state: "scanned", url: netUrl, scanned: scan.scanned, findings: scan.findings };
           ni.mcp.forEach((x) => mcpDeclared.push({ ...x, from: "network definition" }));
         } else if (n.state === "unreachable") {
@@ -595,6 +602,10 @@ export async function probeLive(url, { fetch: fetchImpl, timeoutMs = DEFAULT_TIM
         }
       }
     }
+  }
+  if (!checks.instructions && instructionExtras.length) {
+    const scan = scanInstructions({ tools: [] }, { siteUrl: url, extraTexts: instructionExtras });
+    checks.instructions = { state: "scanned", url: ref.manifestUrl, scanned: scan.scanned, findings: scan.findings };
   }
 
   // ERC-8004 registration file: the manifest's declared one, else the origin's well-known file.
