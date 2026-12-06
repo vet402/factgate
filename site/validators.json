@@ -7,7 +7,7 @@
       "chains": [84532],
       "name": "Delivery Court judge",
       "operator": "the FactGate author (this is the author's own validator)",
-      "reproduce": "Every score names its record (responseURI) and the exact body it judged (sha256 = responseHash). offchain/src/rejudge.mjs in the public Delivery Court repository (github.com/kzmttkc/reactive-delivery-court) re-reads the validationResponse call, checks the body hash and re-runs the model files to recompute the score."
+      "reproduce": "Every score names its record (responseURI) and the exact body it judged (sha256 = responseHash). offchain/src/rejudge.mjs in the public Delivery Court repository (github.com/vet402/reactive-delivery-court) re-reads the validationResponse call, checks the body hash and re-runs the model files to recompute the score."
     }
   ]
 }
