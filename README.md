@@ -104,7 +104,7 @@ Verdicts measured on 2026-11-22 06:57 UTC (`node scripts/probe-live.mjs --peers`
 | Five agentic websites from the contest's list | CAUTION: identity_unknown | Answer as declared; none declares an ERC-8004 registration, so identity is not measured |
 | The contest organizer's widget | CAUTION: unreachable, identity_unknown, no_delivery_record | Its manifest answers without `Access-Control-Allow-Origin`, so a browser cannot read it |
 
-None of these is in the NANDA Index (when checked on 2026-11-22: 102 of 138 had no card validation, via `api.nandaindex.org/api/v1/index`, limit 200, offset paging). A listed example: `Heron A2A Checker` (`urn:air:heron.ing:catalog:root`) names a public index entry only. It shows "NANDA: listed, card not validated" on the card. Its own site did not answer the browser, so it is CAUTION (unreachable, identity_unknown, no_delivery_record). CAUTION here means the browser could not complete checks, not that the operator committed fraud.
+None of these is in the NANDA Index (when checked on 2026-11-22: 102 of 138 (evidence/nanda/2026-11-22_count.txt) had no card validation, via `api.nandaindex.org/api/v1/index`, limit 200, offset paging). A listed example: `Heron A2A Checker` (`urn:air:heron.ing:catalog:root`) names a public index entry only. It shows "NANDA: listed, card not validated" on the card. Its own site did not answer the browser, so it is CAUTION (unreachable, identity_unknown, no_delivery_record). CAUTION here means the browser could not complete checks, not that the operator committed fraud.
 
 ## Run it
 
