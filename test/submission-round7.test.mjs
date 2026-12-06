@@ -17,7 +17,7 @@ test("README measured table: agent402 row uses vet402 record wording without pai
     /\| agent402\.tools\/api\/weather-forecast[\s\S]*?\n/
   );
   assert.ok(row, "agent402 table row missing");
-  assert.match(row[0], /every paid call delivered, vet402 record, checked 2026-11-22/);
+  assert.match(row[0], /1 of 1 paid test delivered on 2026-11-07 \(Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171\), vet402 record, checked 2026-11-22/);
   assert.doesNotMatch(row[0], /\b3 of 3\b/i);
   assert.doesNotMatch(row[0], /2026-12-07/);
   assert.doesNotMatch(row[0], /After 2026-12-07/);

@@ -42,7 +42,8 @@ test("README opening: distinction under the hotel hook, Agents roster below scre
 test("README hero table: agent402 ALLOW with vet402 record wording, no fixed paid counts", async () => {
   const readme = await mustRead("README.md");
   assert.doesNotMatch(readme, /2026-12-07/);
-  assert.match(readme, /ALLOW \(every paid call delivered, vet402 record, checked 2026-11-22\)/);
+  assert.match(readme, /ALLOW \(1 of 1 paid test delivered on 2026-11-07 \(Base tx 0xe2bbe97b9633478b37f9d875554b54e6d30df6b7001e1d6fd9595b08d4a2d171\), vet402 record, checked 2026-11-22\)/);
+  assert.doesNotMatch(readme, /every paid call delivered/);
   const hero = readme.match(/\| Verified Stay \| Glossy Stay \| agent402\.tools[\s\S]*?\n\n/);
   assert.ok(hero, "hero table missing");
   assert.doesNotMatch(hero[0], /\b3 of 3\b/i);

@@ -50,7 +50,7 @@ Deployed results (2026-11-22 07:12 UTC, page origin https://factgate.vercel.app,
 
 Local results (2026-11-22 06:57 UTC, `evidence/live/SUMMARY.json`): agent402.tools = ALLOW; vet402.com (author's own) = ALLOW via the mutual-binding rule; Verified Stay = ALLOW (validations passed 79 / below 70 0); Glossy Stay = BLOCK (passed 1 / below 70 1); Stay Steward = CAUTION (identity_unknown); five contest-listed sites = CAUTION (identity_unknown); organizer's widget = CAUTION (unreachable: manifest not CORS-readable). None of them is in the NANDA Index (when checked on 2026-11-22: 102 of 138 (evidence/nanda/2026-11-22_count.txt) had no card validation).
 
-Tests (counted 2026-11-23): FactGate 193 (186 pass, 0 fail, 7 skipped: irreversible-action template tests, not applicable), including evidence-integrity digests, ecosystem snapshot shape, CRUSE verdict card, redirect and model-value reproductions and README submission round-6/7/8/9 checks — run `node --test "test/*.test.mjs" "site/tests/*.test.mjs"`. CI smoke: `node --test test/*.test.mjs` only (166 pass, 0 fail). Demo sites 56 (56 pass, 0 fail), including 10 three-site end-to-end tests (8 with a scripted model, 2 with the no-model button) — run `node --test "*/tests/*.test.mjs" "tests/*.test.mjs"`.
+Tests (counted 2026-12-06): FactGate 195 (188 pass, 0 fail, 7 skipped: irreversible-action template tests, not applicable), including evidence-integrity digests, ecosystem snapshot shape, CRUSE verdict card, redirect and model-value reproductions and README submission round-6/7/8/9 checks — run `node --test "test/*.test.mjs" "site/tests/*.test.mjs"`. CI smoke: `node --test test/*.test.mjs` only (166 pass, 0 fail). Demo sites 56 (56 pass, 0 fail), including 10 three-site end-to-end tests (8 with a scripted model, 2 with the no-model button) — run `node --test "*/tests/*.test.mjs" "tests/*.test.mjs"`.
 
 Sponsor framing: Cognizant's 2026-11-19 blog (https://www.cognizant.com/us/en/ai-lab/blog/ai-agent-negotiation-open-agentic-web) says a functioning agent economy needs "ways to establish trust between parties that may have no prior relationship" (checked 2026-11-25).
 
@@ -58,4 +58,4 @@ Community: PR #72 to the official agent list (Open, as of 2026-11-23).
 
 Competitors already listed: Agent Atlas (manifest format check), NandaSeal (browser self-signed facts), Agent Customs (static prompt-injection scan), Agent Crash Test (own-site confirm dialogs), Three Numbers (XRPL escrow counts).
 
-Not yet done: the real-LLM chat run (needs the author's key).
+The real-model path is checked by hand with the author's key (video 1:36). It is not covered by the tests.
